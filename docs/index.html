@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear regression, visually · Visual Machine Learning</title>
+<meta name="description" content="Learn linear regression with seven example homes. Move the floor area slider to see how a fitted line predicts a price, then try it in Python.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#101f3e;background:#faf9f4;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(90%,1170px);margin:auto}header,.brand,a,.row,.key{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}header{height:94px;border-bottom:1px solid #d5d9dc}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.8px}
+a{width:fit-content;min-height:44px;color:inherit;text-decoration:none;font-weight:650;transition:background .18s,color .18s}
+header a:hover{color:#154ace}a:focus-visible,input:focus-visible{outline:3px solid #2164ed;outline-offset:4px}
+main{display:grid;grid-template-columns: .87fr 1.13fr;align-items:center;gap:6%;min-height:calc(94svh - 94px);padding:56px 0}
+small{font:bold 13px ui-monospace,Consolas,monospace;letter-spacing:1.6px;color:#2451ba;text-transform:uppercase}
+h1{font-size:clamp(54px,5.5vw,79px);line-height:1.02;letter-spacing:-.066em;margin:24px 0}
+em{font-family:Georgia,serif;color:#174ec9;font-weight:normal;letter-spacing:-.056em}
+p{font-size:clamp(17px,1.43vw,20px);color:#44516a;max-width:41ch;margin:0 0 32px;line-height:1.62}
+.cta{background:#154bc9;border-radius:12px;padding:16px 23px;color:white;gap:25px}.cta:hover{background:#103598}
+aside{margin-top:14px;color:#4e5e76;font-size:14px}
+figure{margin:0;border:1px solid #c9d1db;border-radius:24px;background:white;box-shadow:0 8px 0 #e1e6eb;padding:clamp(18px,2.4vw,36px);min-width:0}
+.key{font-size:14px;gap:20px;justify-content:center}.key span{display:flex;gap:7px;align-items:center}
+.key span:before{content:'';width:11px;height:11px;border-radius:100%;background:#2863db}
+.key span+span:before{background:#ec7726;width:22px;border-radius:4px;height:4px}
+#chart{display:block;width:100%;margin:12px 0;font:16px system-ui;fill:#414f68}
+label,.price{display:block;font-size:14px;font-weight:550;color:#44516a}.row{border-top:1px solid #dee4ee;padding-top:16px}
+strong,output{font-size:clamp(24px,2.25vw,35px);font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums}output{color:#154bc9}
+input{width:100%;height:44px;accent-color:#174ec9;cursor:pointer;margin:0;display:block}
+@media(max-width:850px){main{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:565px;padding:32px 0;min-height:auto}article{display:contents}figure{order:1}.cta,aside{order:2}.cta{margin-top:28px;justify-content:center;width:100%}aside{text-align:center}header{height:70px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:29px}h1{font-size:clamp(40px,10.6vw,57px);margin:14px 0 16px}p{margin-bottom:20px;font-size:16px}#chart{font-size:21px}.key,label,.price{font-size:13px}small{font-size:12px}}
+@media(max-width:480px){.brand span{display:none}figure{padding:14px}#chart{font-size:23px}.key{gap:14px}}
+</style></head>
+<body>
+<header><div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174ec9"/><path d="M7 30L33 10" stroke="#ffe05a" stroke-width="3"/><g fill="white"><circle cx="10" cy="19" r="3"/><circle cx="21" cy="11" r="3"/><circle cx="28" cy="25" r="3"/></g></svg><div>Visual M<span>achine </span>L<span>earning</span></div></div>
+<a href="https://github.com/younespuri/visual-machine-learning-for-beginners">Course on GitHub ↗</a></header>
+<main><article><small>Lesson 02 &nbsp; / &nbsp; Linear regression</small>
+<h1>What’s a home <em>worth?</em></h1>
+<p>Each blue dot is one of seven example homes. The orange line gives the model’s best estimate. Move the slider to predict a price for a different floor area.</p>
+<a class="cta" href="https://github.com/younespuri/visual-machine-learning-for-beginners/tree/main/lessons/02-linear-regression">Learn how the line fits <span aria-hidden="true">→</span></a>
+<aside>Free beginner course · 10 lessons with Python</aside></article>
+<figure>
+<div class="key"><span>Example homes</span><span>Fitted line</span></div>
+<svg id="chart" viewBox="0 0 540 325" role="img" aria-label="Price rises with area. The fitted line estimates about 8,756 dollars more per extra square meter in this sample.">
+<g id="grid"></g>
+<defs><linearGradient id="roof" x1="0" y1="0" x2="1" y2="0.9"><stop stop-color="#ffeb70"/><stop offset="1" stop-color="#ffb32e"/></linearGradient><linearGradient id="wall" x2=".5" y2="1"><stop stop-color="#8ae9ff"/><stop offset="1" stop-color="#3f86ff"/></linearGradient><linearGradient id="facade" x2=".1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#a2e2ff"/></linearGradient></defs><g transform="translate(186 128) scale(.59)" stroke="#081b36" stroke-linejoin="round" stroke-width="3">
+<path d="M-89 -36V-27L0 15L94 -28V-39" fill="#244daa"/>
+<path d="M-89 -36L6 -79L94 -39L0 5Z" fill="#5db5ff"/>
+<path d="M-66 -47V-103L-31 -153L8 -72V-14Z" fill="url(#facade)"/>
+<path d="M8 -14V-90L72 -119V-44Z" fill="url(#wall)"/>
+<path d="M-78 -92L-31 -160L37 -188L-29 -151Z" fill="#ff9545"/>
+<path d="M-31 -160L37 -188L85 -106L9 -75Z" fill="url(#roof)"/>
+<path d="M-78 -92L-31 -160L9 -75L9 -65L-31 -146L-78 -82Z" fill="#fff4b6"/>
+<path d="M9 -75L85 -106V-96L9 -65Z" fill="#f3792d"/>
+<path d="M26 -156V-188L40 -181V-134Z" fill="#f4f6ec"/>
+<path d="M40 -181L54 -187V-141L40 -134Z" fill="#69a4fa"/>
+<path d="M26 -188L40 -194L54 -187L40 -181Z" fill="white"/>
+<path d="M-49 -39V-82L-26 -72V-29Z" fill="#143b75"/>
+<path d="M-45 -40V-76L-33 -71V-34Z" fill="#245bbb" stroke="none"/>
+<circle cx="-31" cy="-49" r="1.8" fill="#ffdb49" stroke="none"/>
+<path d="M-17 -68L-3 -62V-44L-17 -50Z M24 -58L56 -72V-48L24 -34Z" fill="#163374"/>
+<path d="M40 -65V-41M24 -46L56 -60" stroke="#8cd8ff" stroke-width="2"/>
+<circle cx="-32" cy="-105" r="8" fill="#2761ae"/>
+</g>
+<path id="fit" stroke-width="5" stroke="#ed7823" stroke-linecap="round"/>
+<g id="homes" fill="#2561d3" stroke="white" stroke-width="2.5"></g>
+<path id="guide" stroke="#13274c" stroke-dasharray="5 5" stroke-width="2" fill="none"/>
+<circle id="cursor" r="10" stroke="#10254a" stroke-width="4" fill="#ffda50"/>
+</svg>
+<div class="row"><div><label for="area">Floor area</label><strong id="size">90 m²</strong></div><div style="text-align:right"><span class="price">Predicted price</span><output id="estimate" for="area" aria-label="Predicted price">$882,000</output></div></div>
+<input id="area" type="range" min="50" max="140" value="90" step="1" aria-label="Floor area in square meters">
+</figure></main>
+<script>
+const houses=[[50,540],[60,560],[70,780],[85,790],[100,1040],[120,1080],[140,1340]];
+const mean=f=>houses.reduce((sum,h)=>sum+f(...h),0)/houses.length;
+const mx=mean(x=>x),my=mean((x,y)=>y);
+const slope=mean((x,y)=>(x-mx)*(y-my))/mean(x=>(x-mx)**2);
+const predict=x=>my+slope*(x-mx);
+const X=x=>94+(x-50)*4.6,Y=y=>274-(y-400)*.235;
+const el=id=>document.getElementById(id);
+function draw(tag,attrs,parent='grid',label=''){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+ e.textContent=label;el(parent).append(e);
+}
+for(const y of [500,750,1000,1250]){
+ draw('path',{d:'M83 '+Y(y)+'H520',stroke:'#d6e0ec'});
+ draw('text',{x:76,y:Y(y)+6,'text-anchor':'end'},'grid','$'+y+'k');
+}
+for(const x of [50,80,110,140]){
+ draw('path',{d:'M'+X(x)+' 26V274',stroke:'#d6e0ec'});
+ draw('text',{x:X(x),y:305,'text-anchor':'middle'},'grid',x);
+}
+el('fit').setAttribute('d','M'+X(50)+' '+Y(predict(50))+'L'+X(140)+' '+Y(predict(140)));
+for(const [x,y] of houses)draw('circle',{cx:X(x),cy:Y(y),r:8},'homes');
+function update(){
+ const a=Number(el('area').value),v=predict(a),x=X(a),y=Y(v);
+ el('cursor').setAttribute('cx',x);el('cursor').setAttribute('cy',y);
+ el('guide').setAttribute('d','M'+x+' 274V'+y);
+ el('size').textContent=a+' m²';
+ el('area').setAttribute('aria-valuetext',a+' square meters');
+ el('estimate').value='$'+(Math.round(v)*1000).toLocaleString('en-US');
+}
+el('area').addEventListener('input',update);update();
+</script></body></html>

@@ -5,8 +5,12 @@
 <h1 align="center">Machine Learning for Beginners, Explained Visually</h1>
 
 <p align="center">
-  <b>A free, beginner-friendly machine learning course where every idea is explained with a diagram.</b><br>
-  10 lessons &nbsp;·&nbsp; 40+ diagrams and animations &nbsp;·&nbsp; runnable notebooks &nbsp;·&nbsp; real, tested code
+  <b>Try your first exercise</b> · <a href="lessons/00-start-here/README.md#practice">How many of 10 houses should you set aside for testing?</a><br>
+  <a href="https://colab.research.google.com/github/younespuri/visual-machine-learning-for-beginners/blob/main/lessons/00-start-here/notebook.ipynb">Open lesson 00 in Colab</a>, run steps 1–4, then change <code>test_size</code> from <code>0.2</code> to <code>0.3</code> and run step 4 again.
+</p>
+
+<p align="center">
+  Free beginner course &nbsp;·&nbsp; 10 lessons &nbsp;·&nbsp; 40+ diagrams and animations &nbsp;·&nbsp; Python notebooks
 </p>
 
 <p align="center">
