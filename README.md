@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Free beginner course &nbsp;·&nbsp; 10 lessons &nbsp;·&nbsp; 40+ diagrams and animations &nbsp;·&nbsp; Python notebooks
+  10 free lessons &nbsp;·&nbsp; 40+ diagrams and animations &nbsp;·&nbsp; Python notebooks with scikit-learn
 </p>
 
 <p align="center">
@@ -22,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://younespuri.github.io/visual-machine-learning-for-beginners/">Interactive demo</a> &nbsp;·&nbsp;
   <a href="#the-lessons">Lessons</a> &nbsp;·&nbsp;
   <a href="#start-in-30-seconds">Start</a> &nbsp;·&nbsp;
   <a href="#cheat-sheet-which-algorithm-should-i-use">Cheat sheet</a> &nbsp;·&nbsp;
@@ -34,6 +35,10 @@
   <img src="lessons/02-linear-regression/images/gradient-descent.gif" width="88%" alt="Animation: a badly placed line slides onto the data while its error drops, step by step">
   <br><sub>This is what "a model learning" looks like. By the end of lesson 02 you'll understand every part of it.</sub>
 </p>
+
+## Try linear regression in your browser
+
+[Open the interactive graph](https://younespuri.github.io/visual-machine-learning-for-beginners/) and move the slider to **100 m²**. Does the model predict too much or too little for that home? [Check your answer in lesson 02](lessons/02-linear-regression/README.md#try-the-graph).
 
 ## Why this course?
 

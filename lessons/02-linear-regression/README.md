@@ -8,6 +8,18 @@
 
 ![A straight line fitted through house prices, with the error of each house drawn as a thin line](images/best-fit-line.png)
 
+### Try the graph
+
+[Open the interactive graph](https://younespuri.github.io/visual-machine-learning-for-beginners/) and set the floor area to **100 m²**. The actual price is **$1,040,000**. Before you calculate anything, look at the blue dot. Is the residual positive or negative?
+
+<details>
+<summary>Check the sign and the calculation</summary>
+
+The dot sits above the line. The model predicts about **$970,000** on the rounded display. Subtract the prediction from the actual price to get a residual of about **+$70,000**. The model underestimates this home's price.
+
+Now try **85 m²**. The dot is below the line, so the sign flips. [See the Python experiment on DEV](https://dev.to/younespuri/why-does-the-best-fit-line-miss-every-point-2f1g) to find out what happens when we shift the line to hit that dot exactly.
+</details>
+
 ### What you'll learn
 
 - What linear regression does: find the best straight line for predicting a number.
